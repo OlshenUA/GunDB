@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Gun - Rainbow Six Siege</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #ffa500;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        
+        .current-gun {
+            background: rgba(255, 165, 0, 0.1);
+            border: 1px solid #ffa500;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .current-gun h3 {
+            color: #ffa500;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ffa500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffa500;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+        
+        .back-link {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: #ffa500;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #fff;
+            transform: translateX(-5px);
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffa500;
+            font-size: 1.2rem;
+        }
+        
+        .danger-zone {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .danger-zone h3 {
+            color: #f44336;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">&larr; Back to List</a>
+    
+    <div class="container">
+        <div class="form-container">
+            <div class="header">
+                <h1>Edit the Weapon</h1>
+                <p>Update weapon statistics</p>
+            </div>
+            
+            <div class="current-gun">
+                <h3>Currently Editing: <%= gun.name %></h3>
+            </div>
+            
+            <form method="POST" action="/<%= gun._id %>?_method=PUT">
+                <div class="form-group">
+                    <label for="name">Weapon Name</label>
+                    <div class="input-group">
+                        <input type="text" id="name" name="name" value="<%= gun.name %>" required>
+                        <span class="input-icon">🔫</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="damage">Damage</label>
+                    <div class="input-group">
+                        <input type="text" id="damage" name="damage" value="<%= gun.damage %>" required>
+                        <span class="input-icon">💥</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="magazine">Magazine Size</label>
+                    <div class="input-group">
+                        <input type="text" id="magazine" name="magazine" value="<%= gun.magazine %>" required>
+                        <span class="input-icon">📦</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="firerate">Fire Rate (RPM)</label>
+                    <div class="input-group">
+                        <input type="text" id="firerate" name="firerate" value="<%= gun.firerate %>" required>
+                        <span class="input-icon">⚡</span>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update the Weapon</button>
+                    <a href="/" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+            
+            <div class="danger-zone">
+                <h3>⚠️ Danger Zone</h3>
+                <form method="POST" action="/<%= gun._id %>?_method=DELETE" onsubmit="return confirm('Are you sure you want to permanently delete this weapon? This action cannot be undone.')">
+                    <button type="submit" class="btn btn-danger" style="width: 100%;">Delete the Weapon Permanently</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
